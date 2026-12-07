@@ -260,7 +260,10 @@ func (p *AppPlayer) handlePlayerEvent(ev *player.Event) {
 		// playing this episode again (repeat, or picking it from a show later)
 		// starts it over instead of resuming a second before the end.
 		p.reportResumeFinished(p.primaryStream)
-
+		if p.primaryStream != nil {
+			msPlayed := int32(p.player.HasBeenPlayingFor() / time.Millisecond)
+			p.reportTrackPlayed(p.primaryStream, msPlayed)
+		}
 		p.app.server.Emit(&ApiEvent{
 			Type: ApiEventTypeNotPlaying,
 			Data: ApiEventDataNotPlaying{

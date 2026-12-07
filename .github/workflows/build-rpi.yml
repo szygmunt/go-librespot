@@ -1,0 +1,25 @@
+name: Build for RPi 32-bit
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25'
+
+      - name: Build for ARMv7
+        run: GOOS=linux GOARCH=arm GOARM=7 go build -o go-librespot-armv7 ./cmd/daemon/
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: go-librespot-armv7
+          path: go-librespot-armv7
